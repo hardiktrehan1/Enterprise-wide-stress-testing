@@ -1,4 +1,5 @@
 # Integrated Market and Credit Risk Stress Test
+
 A Python model of an integrated stress test for a US bank, with a board-level PDF report and a Jupyter notebook.
 
 Scenario: **"AI Unwind meets the Bond Vigilantes"**, a one-quarter shock starting 27 November 2026. Tech equities fall
@@ -6,14 +7,16 @@ Scenario: **"AI Unwind meets the Bond Vigilantes"**, a one-quarter shock startin
 falls 6%, oil falls 20% and VIX rises 22 points. The Fed hikes again and Treasuries fall with stocks instead of
 hedging them.
 
-Prepared by the Financial Risk Department, led by Hardik Trehan.
+Prepared by Hardik Trehan (independent project).
 
 > **Data.** Market data are real US data (daily, to 27 Nov 2026) in `data/market/`, with sources and checks in
 > `data/market/SOURCES.md`. The bank, its portfolios and its counterparties are synthetic. Only the forward scenario
 > quarter is simulated. Nothing here is a forecast or investment advice.
 >
-> **Licensing.** The ICE BofA spread series are licensed to FRED for internal use. Keep this repository private, or
-> remove `data/market/us_market_daily_long.csv` and download the series from FRED yourself before publishing.
+> **ICE BofA credit spreads are not included.** They are licensed data. The model reads them from
+> `data/private/ice_bofa_oas.csv`, which is git-ignored; see `data/market/SOURCES.md` for the format and terms.
+> Without that file the model runs on synthetic market history. Printed tables, charts and the report never show
+> ICE values (`PUBLIC_OUTPUTS = True` in the model).
 
 ## Files
 
@@ -23,7 +26,7 @@ Prepared by the Financial Risk Department, led by Hardik Trehan.
 | `rates_engine.py` | Interest-rate risk: Treasury curve fitting, PCA, Diebold-Li simulation, EVE, NII, rate shocks |
 | `build_report.py` | Runs the model and builds the PDF report |
 | `integrated_stress_test.ipynb` | Notebook: the model step by step, then every report chart one at a time, with short readings |
-| `data/market/us_market_daily_long.csv` | Daily Nasdaq, S&P 500, 10y Treasury, IG and HY OAS, dollar index, WTI, VIX |
+| `data/market/us_market_daily_long.csv` | Daily Nasdaq, S&P 500, 10y Treasury, dollar index, WTI, VIX |
 | `data/market/us_treasury_curve_daily.csv` | Daily Treasury yields at 11 maturities, 1 month to 30 years |
 | `data/market/SOURCES.md` | Where each series comes from and how it was checked |
 
@@ -57,14 +60,14 @@ Everything is written to `stress_output/` (ignored by git; re-create any time).
 | `backtest_summary.csv`, `var_backtest_series.csv` | VaR and ES backtests and the daily series |
 | `counterparty_metrics.csv` | EE, PFE, EPE, CVA by counterparty, base and stressed |
 | `loan_book.csv`, `pd_backtest.csv` | The synthetic loan book and the PD calibration tests |
-| `market_levels.csv` | Market levels used: real history plus the scenario quarter |
+| `market_levels.csv` | Market levels used: real history plus the scenario quarter (includes ICE spreads: keep private) |
 | `*.png` | The model's charts |
 
 ## The report
 
-16 pages:
+17 pages:
 
-- **Main report (pages 1 to 10).** Bottom line, starting point, scenario design against US history, relationships that
+- **Main report (pages 1 to 11).** Bottom line, starting point, scenario design against US history, relationships that
   break in stress, interest-rate risk, where the losses come from, transaction costs, the loopholes and a nine-quarter
   capital path, model performance on real data, and recommended actions.
 - **Appendix A.** Data, methodology and key assumptions.
@@ -78,7 +81,7 @@ Everything is written to `stress_output/` (ignored by git; re-create any time).
 
 | Area | Methods |
 | --- | --- |
-| Market data | Real daily US data; historical stress episodes; rolling stock-bond and equity-credit correlations; stress regime defined as VIX at or above 28 |
+| Market data | Real daily US data; historical stress episodes; rolling equity-yield and equity-dollar correlations; stress regime defined as VIX at or above 28 |
 | Trading book | Linear sensitivities plus Black-Scholes full revaluation of the sold index puts |
 | Market risk | Historical and age-weighted simulation, delta-normal with Euler component VaR, Cornish-Fisher, EWMA, GARCH-filtered simulation, EVT (peaks over threshold), t-copula Monte Carlo, stressed VaR |
 | Backtesting | Kupiec, Christoffersen independence and conditional coverage, traffic light, Acerbi-Szekely (ES) |
