@@ -1,5 +1,4 @@
 # Integrated Market and Credit Risk Stress Test
-
 A Python model of an integrated stress test for a US bank, with a board-level PDF report and a Jupyter notebook.
 
 Scenario: **"AI Unwind meets the Bond Vigilantes"**, a one-quarter shock starting 27 November 2026. Tech equities fall
