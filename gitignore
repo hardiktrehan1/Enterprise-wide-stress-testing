@@ -1,0 +1,13 @@
+# Generated outputs (re-create with: python integrated_stress_model.py)
+stress_output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+
+# Licensed data (ICE BofA spreads): never commit
+data/private/
